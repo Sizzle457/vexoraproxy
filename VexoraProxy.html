@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VexoraProxy.net – Connect. Play. Explore.</title>
+  <meta name="description" content="Vexora Proxy – Your gateway to Lifeboat Minecraft Bedrock servers. Fast, secure & private proxy access." />
+  <style>
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #12121a;
+  --purple: #a855f7;
+  --purple-bright: #c084fc;
+  --purple-dark: #7c3aed;
+  --purple-glow: rgba(168, 85, 247, 0.4);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --success: #22c55e;
+  --border: rgba(168, 85, 247, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 0 20px var(--purple-glow);
+}
+
+.logo-text span {
+  color: var(--purple-bright);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--purple-bright);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--success);
+  font-weight: 500;
+}
+
+.status .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--success);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  color: white;
+  box-shadow: 0 4px 20px var(--purple-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px var(--purple-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--purple);
+  color: var(--purple-bright);
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--purple), #9333ea);
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1.15rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px var(--purple-glow);
+  margin-top: 0.5rem;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.55);
+}
+
+.btn-primary-full,
+.btn-outline-full {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 12px;
+}
+
+.btn-primary-full {
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  color: white;
+}
+
+.btn-outline-full {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ms {
+  background: #2f2f2f;
+  color: white;
+  border: 1px solid #444;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+}
+
+.btn-ms:hover {
+  background: #3a3a3a;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  padding-top: 80px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+    linear-gradient(180deg, #0a0a0f 0%, #0f0a1a 50%, #0a0a0f 100%);
+  z-index: 0;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.1), transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, rgba(192,132,252,0.3), transparent);
+  background-size: 200px 200px;
+  opacity: 0.6;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Character (CSS only) */
+.character-placeholder {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 420px;
+}
+
+.character-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.character {
+  position: relative;
+  width: 180px;
+  height: 280px;
+  z-index: 2;
+}
+
+.hood {
+  width: 140px;
+  height: 120px;
+  background: linear-gradient(180deg, #1a0a2e 0%, #2d1b4e 100%);
+  border-radius: 70px 70px 30px 30px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+}
+
+.hood::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 40px;
+  background: #0f0618;
+  border-radius: 50%;
+}
+
+.face {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 50px;
+  background: #1a1025;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+}
+
+.eye {
+  width: 12px;
+  height: 12px;
+  background: #c084fc;
+  border-radius: 2px;
+  box-shadow: 0 0 12px #c084fc, 0 0 24px #a855f7;
+  animation: eyeGlow 2s ease-in-out infinite;
+}
+
+@keyframes eyeGlow {
+  0%, 100% { box-shadow: 0 0 12px #c084fc, 0 0 24px #a855f7; }
+  50% { box-shadow: 0 0 18px #e9d5ff, 0 0 36px #c084fc; }
+}
+
+.body {
+  width: 120px;
+  height: 140px;
+  background: linear-gradient(180deg, #1e0b35 0%, #12081f 100%);
+  margin: -10px auto 0;
+  border-radius: 20px 20px 30px 30px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.v-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--purple-bright);
+  text-shadow: 0 0 20px var(--purple-glow);
+}
+
+/* Hero Right */
+.hero-right {
+  text-align: center;
+}
+
+.hero-logo-big {
+  margin-bottom: 1rem;
+}
+
+.big-v {
+  display: inline-flex;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(145deg, #c084fc, #7c3aed);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 0 50px var(--purple-glow);
+  margin: 0 auto;
+}
+
+.hero-right h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 0.4rem;
+}
+
+.hero-right h1 span {
+  color: var(--purple-bright);
+}
+
+.tagline {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.tagline span {
+  color: var(--purple-bright);
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.pricing-cards {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.price-card {
+  background: rgba(18, 18, 26, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.75rem;
+  min-width: 140px;
+  transition: all 0.25s;
+}
+
+.price-card:hover,
+.price-card.featured {
+  border-color: var(--purple);
+  box-shadow: 0 0 30px var(--purple-glow);
+  transform: translateY(-4px);
+}
+
+.price-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.price-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+}
+
+.price-period {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Features Bar */
+.features-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: rgba(10, 10, 15, 0.7);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.feature-icon {
+  font-size: 1.2rem;
+}
+
+/* ========== SECTIONS ========== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 5rem 0;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Connection */
+.connection-section {
+  background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.08), transparent);
+}
+
+.connection-box {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.conn-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 280px;
+}
+
+.conn-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.conn-value {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--purple-bright);
+  flex: 1;
+}
+
+.copy-btn {
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid var(--border);
+  color: var(--purple-bright);
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover {
+  background: var(--purple);
+  color: white;
+}
+
+.conn-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Pricing Plans */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 20px 50px rgba(124, 58, 237, 0.2);
+}
+
+.plan-card.popular {
+  border-color: var(--purple);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e1e2e;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.plan-badge.best {
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  color: white;
+  border: none;
+}
+
+.plan-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.plan-price {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.plan-price span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.plan-card ul {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.plan-card li {
+  padding: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* How It Works */
+.how-section {
+  background: rgba(124, 58, 237, 0.04);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.step {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.step-num {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 25px var(--purple-glow);
+}
+
+.step h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.step p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 1.15rem 1.5rem;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question:hover {
+  color: var(--purple-bright);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding: 0 1.5rem 1.25rem;
+}
+
+.faq-item.open .faq-question span {
+  transform: rotate(45deg);
+}
+
+/* Support */
+.support-cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.support-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  min-width: 200px;
+  transition: all 0.25s;
+}
+
+.support-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+}
+
+.support-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.support-card h3 {
+  margin-bottom: 0.3rem;
+}
+
+.support-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+footer p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: var(--purple-bright);
+}
+
+/* ========== MODALS ========== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.3s ease;
+}
+
+.modal-wide {
+  max-width: 560px;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: white;
+}
+
+.modal-content h2 {
+  text-align: left;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--purple);
+}
+
+.modal-switch {
+  text-align: center;
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.modal-switch a {
+  color: var(--purple-bright);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Dashboard */
+.dash-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.status-card {
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.status-card .label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.status-card .value {
+  font-weight: 700;
+  color: var(--purple-bright);
+}
+
+.dash-section {
+  margin-bottom: 1.75rem;
+}
+
+.dash-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dash-section p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.dash-plans {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.connection-box.small {
+  gap: 1rem;
+}
+
+.connection-box.small .conn-item {
+  min-width: auto;
+  flex: 1;
+  padding: 1rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .character-placeholder {
+    height: 280px;
+  }
+
+  .character {
+    transform: scale(0.8);
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .features-bar {
+    gap: 1rem;
+  }
+
+  .dash-status {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-right .btn-outline {
+    display: none;
+  }
+}
+
+/* ========== CASH APP PAYMENT ========== */
+.cashapp-box {
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.cashapp-box .label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cashapp-box .value {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.cashapp-box .value.big {
+  font-size: 2.2rem;
+  color: #00d632;
+  font-weight: 800;
+}
+
+.cashapp-box .value.tag {
+  color: var(--purple-bright);
+  font-size: 1.4rem;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.btn-cashapp {
+  display: flex;
+  width: 100%;
+  background: #00d632;
+  color: #000;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 214, 50, 0.35);
+  transition: all 0.2s;
+}
+
+.btn-cashapp:hover {
+  background: #00b82b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0, 214, 50, 0.45);
+}
+
+.cashapp-steps {
+  background: rgba(168, 85, 247, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.cashapp-steps p {
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.cashapp-steps ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.cashapp-steps li {
+  margin-bottom: 0.35rem;
+}
+
+/* ========== MICROSOFT LINK ========== */
+.ms-code-box {
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.ms-code-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+}
+
+.ms-code {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--purple-bright);
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px var(--purple-glow);
+}
+
+.ms-steps {
+  background: rgba(168, 85, 247, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.ms-steps p {
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.ms-steps ol {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.ms-steps li {
+  margin-bottom: 0.4rem;
+}
+
+/* ========== HERO IMAGE ========== */
+.hero {
+  min-height: auto;
+  padding-top: 70px;
+  padding-bottom: 0;
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0 0 16px 16px;
+}
+
+/* Invisible clickable areas over the pricing buttons in the image */
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* Approximate positions based on the image layout */
+.hotspot.monthly {
+  left: 28%;
+  top: 58%;
+  width: 18%;
+  height: 14%;
+}
+
+.hotspot.lifetime {
+  left: 52%;
+  top: 58%;
+  width: 18%;
+  height: 14%;
+}
+
+.hotspot.cta {
+  left: 35%;
+  top: 75%;
+  width: 28%;
+  height: 9%;
+}
+
+.hotspot:hover {
+  background: rgba(168, 85, 247, 0.15);
+}
+
+@media (max-width: 700px) {
+  .hotspot.monthly {
+    left: 10%;
+    top: 55%;
+    width: 38%;
+    height: 12%;
+  }
+  .hotspot.lifetime {
+    left: 52%;
+    top: 55%;
+    width: 38%;
+    height: 12%;
+  }
+  .hotspot.cta {
+    left: 20%;
+    top: 72%;
+    width: 60%;
+    height: 10%;
+  }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">V</span>
+        <span class="logo-text">Vexora<span>Proxy</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
+      </div>
+      <div class="nav-right">
+        <span class="status online"><span class="dot"></span> Online</span>
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+        <button class="btn btn-primary" onclick="openModal('registerModal')">Get Access</button>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-image-wrap">
+      <img src="hero.png" alt="Vexora Proxy" class="hero-image" />
+      <!-- Clickable overlays for pricing -->
+      <div class="hero-hotspots">
+        <button class="hotspot monthly" onclick="selectPlan('monthly')" title="Monthly $5"></button>
+        <button class="hotspot lifetime" onclick="selectPlan('lifetime')" title="Lifetime $15"></button>
+        <button class="hotspot cta" onclick="selectPlan('lifetime')" title="Get Access Now"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connection Info -->
+  <section class="connection-section">
+    <div class="container">
+      <h2>Server Connection</h2>
+      <p class="section-desc">Once you have access, join using these details:</p>
+      <div class="connection-box">
+        <div class="conn-item">
+          <span class="conn-label">IP Address</span>
+          <span class="conn-value" id="ip-value">play.lbps.net</span>
+          <button class="copy-btn" onclick="copyText('play.lbps.net')">Copy</button>
+        </div>
+        <div class="conn-item">
+          <span class="conn-label">Port</span>
+          <span class="conn-value" id="port-value">19132</span>
+          <button class="copy-btn" onclick="copyText('19132')">Copy</button>
+        </div>
+      </div>
+      <p class="conn-note">Minecraft Bedrock Edition only • Port 19132 • Requires linked Microsoft account</p>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <h2>Choose Your Plan</h2>
+      <p class="section-desc">Simple pricing. Instant access after payment & Microsoft linking.</p>
+
+      <div class="plans">
+        <div class="plan-card">
+          <div class="plan-badge">Flexible</div>
+          <h3>Monthly</h3>
+          <div class="plan-price">$5<span>/month</span></div>
+          <ul>
+            <li>✓ Full proxy access</li>
+            <li>✓ Lifeboat servers</li>
+            <li>✓ Priority routing</li>
+            <li>✓ Discord support</li>
+            <li>✓ Cancel anytime</li>
+          </ul>
+          <button class="btn btn-outline-full" onclick="selectPlan('monthly')">Select Monthly</button>
+        </div>
+
+        <div class="plan-card popular">
+          <div class="plan-badge best">Best Value</div>
+          <h3>Lifetime</h3>
+          <div class="plan-price">$15<span> one-time</span></div>
+          <ul>
+            <li>✓ Everything in Monthly</li>
+            <li>✓ Lifetime access</li>
+            <li>✓ Priority support</li>
+            <li>✓ Future updates free</li>
+            <li>✓ No recurring fees</li>
+          </ul>
+          <button class="btn btn-primary-full" onclick="selectPlan('lifetime')">Get Lifetime Access</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="how-section">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create Account</h3>
+          <p>Sign up with email & password. Takes less than 30 seconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Choose Plan</h3>
+          <p>Pick Monthly ($5) or Lifetime ($15) and complete payment.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Link Microsoft</h3>
+          <p>Connect your Microsoft / Xbox account so the proxy can authenticate you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Connect & Play</h3>
+          <p>Use <strong>play.lbps.net</strong> on port <strong>19132</strong> and enjoy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do I need to link a Microsoft account?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. Vexora Proxy requires a linked Microsoft / Xbox account so it can properly authenticate you on Lifeboat servers. Linking is secure and done through official Microsoft OAuth.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What is the server IP and port?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            IP: <strong>play.lbps.net</strong><br>
+            Port: <strong>19132</strong><br>
+            Minecraft Bedrock Edition only.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is the Lifetime plan really permanent?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. Pay once ($15) and you keep access forever, including future improvements and server updates. No hidden fees.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does it work on mobile, console, and Windows Bedrock?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. Vexora Proxy is made for Minecraft Bedrock Edition. It works on phones, tablets, consoles, and Windows Bedrock.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How do I get support?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Join our Discord or open a ticket on the Support page. We usually reply within a few hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section id="support" class="support-section">
+    <div class="container">
+      <h2>Need Help?</h2>
+      <p>Our team is ready to assist you.</p>
+      <div class="support-cards">
+        <a href="#" class="support-card">
+          <span class="support-icon">💬</span>
+          <h3>Discord</h3>
+          <p>Join the community</p>
+        </a>
+        <a href="mailto:support@vexoraproxy.net" class="support-card">
+          <span class="support-icon">✉️</span>
+          <h3>Email</h3>
+          <p>support@vexoraproxy.net</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <span class="logo-icon">V</span> VexoraProxy.net
+      </div>
+      <p>© 2026 VexoraProxy.net — Not affiliated with Mojang or Microsoft.</p>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#support">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+      <h2>Login to Vexora</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary-full">Login</button>
+      </form>
+      <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('loginModal','registerModal')">Register</a></p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+      <h2>Create Your Account</h2>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="regUsername" required placeholder="YourUsername" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" required placeholder="••••••••" minlength="6" />
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="regPassword2" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary-full">Create Account</button>
+      </form>
+      <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('registerModal','loginModal')">Login</a></p>
+    </div>
+  </div>
+
+  <!-- Dashboard Modal (after login) -->
+  <div id="dashboardModal" class="modal">
+    <div class="modal-content modal-wide">
+      <button class="modal-close" onclick="closeModal('dashboardModal')">×</button>
+      <h2>Welcome, <span id="dashUsername">Player</span></h2>
+      
+      <div class="dash-status">
+        <div class="status-card">
+          <span class="label">Account Status</span>
+          <span class="value" id="accountStatus">No Active Plan</span>
+        </div>
+        <div class="status-card">
+          <span class="label">Microsoft Account</span>
+          <span class="value" id="msStatus">Not Linked</span>
+        </div>
+      </div>
+
+      <div class="dash-section">
+        <h3>Link Microsoft Account</h3>
+        <p>Required to use the proxy. We only request the necessary permissions.</p>
+        <button class="btn btn-ms" id="linkMsBtn" onclick="linkMicrosoft()">
+          <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+          Link Microsoft Account
+        </button>
+      </div>
+
+      <div class="dash-section">
+        <h3>Purchase Access</h3>
+        <div class="dash-plans">
+          <button class="btn btn-outline" onclick="buyPlan('monthly')">Buy Monthly – $5</button>
+          <button class="btn btn-primary" onclick="buyPlan('lifetime')">Buy Lifetime – $15</button>
+        </div>
+      </div>
+
+      <div class="dash-section">
+        <h3>Connection Info</h3>
+        <div class="connection-box small">
+          <div class="conn-item">
+            <span class="conn-label">IP</span>
+            <span class="conn-value">play.lbps.net</span>
+          </div>
+          <div class="conn-item">
+            <span class="conn-label">Port</span>
+            <span class="conn-value">19132</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Microsoft Link Modal -->
+  <div id="msLinkModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('msLinkModal')">×</button>
+      <h2>Link Microsoft Account</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.25rem;font-size:0.95rem;">
+        Link your Microsoft / Xbox account to your Vexora account using the code below.
+      </p>
+
+      <div class="ms-code-box">
+        <span class="ms-code-label">Your Linking Code</span>
+        <div class="ms-code" id="msLinkCode">XXXX-XXXX</div>
+        <button class="btn btn-outline" id="copyCodeBtn" onclick="copyLinkCode()" style="margin-top:0.75rem;">Copy Code</button>
+      </div>
+
+      <div class="ms-steps">
+        <p><strong>Follow these steps:</strong></p>
+        <ol>
+          <li>Copy the code above</li>
+          <li>Go to <a href="https://www.microsoft.com/link" target="_blank" style="color:var(--purple-bright);">microsoft.com/link</a></li>
+          <li>Sign in with your Microsoft / Xbox account</li>
+          <li>Enter the code: <strong id="msLinkCodeCopy">XXXX-XXXX</strong></li>
+          <li>Approve the link</li>
+          <li>Come back here and tap the button below</li>
+        </ol>
+      </div>
+
+      <a href="https://www.microsoft.com/link" target="_blank" class="btn btn-ms" style="width:100%;justify-content:center;margin-bottom:1rem;">
+        <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+        Open Microsoft Link Page
+      </a>
+
+      <button class="btn btn-primary-full" onclick="confirmMicrosoftLinked()">
+        I've Linked My Account
+      </button>
+    </div>
+  </div>
+
+  <!-- Cash App Payment Modal -->
+  <div id="cashAppModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('cashAppModal')">×</button>
+      <h2>Pay with Cash App</h2>
+      
+      <div class="cashapp-box">
+        <div class="cashapp-plan">
+          <span class="label">Selected Plan</span>
+          <span class="value" id="payPlanName">Monthly Access</span>
+        </div>
+        <div class="cashapp-amount">
+          <span class="label">Amount to Send</span>
+          <span class="value big" id="payAmount">$5</span>
+        </div>
+        <div class="cashapp-tag">
+          <span class="label">Send to</span>
+          <span class="value tag" id="payTag">$VexoraProxy</span>
+        </div>
+      </div>
+
+      <a id="cashAppLink" href="https://cash.app/$VexoraProxy/5" target="_blank" class="btn btn-cashapp">
+        Pay with Cash App
+      </a>
+
+      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-top:1rem;">
+        After you pay, message Support with your Cash App name so we can activate your account.
+      </p>
+    </div>
+  </div>
+
+  <script>
+// ========== STATE ==========
+let currentUser = null;
+let selectedPlan = null;
+
+// Load user from localStorage (demo only)
+function loadUser() {
+  const saved = localStorage.getItem('vexora_user');
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    updateNavForUser();
+  }
+}
+
+function saveUser() {
+  if (currentUser) {
+    localStorage.setItem('vexora_user', JSON.stringify(currentUser));
+  }
+}
+
+// ========== MODALS ==========
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function switchModal(from, to) {
+  closeModal(from);
+  openModal(to);
+}
+
+// Close on outside click
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal(modal.id);
+    }
+  });
+});
+
+// ========== AUTH ==========
+function handleRegister(e) {
+  e.preventDefault();
+  const username = document.getElementById('regUsername').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPassword').value;
+  const pass2 = document.getElementById('regPassword2').value;
+
+  if (pass !== pass2) {
+    alert('Passwords do not match.');
+    return;
+  }
+
+  currentUser = {
+    username,
+    email,
+    plan: null,
+    microsoftLinked: false,
+    msEmail: null,
+    createdAt: new Date().toISOString()
+  };
+
+  saveUser();
+  closeModal('registerModal');
+  openDashboard();
+  alert('Account created successfully! Now link your Microsoft account and choose a plan.');
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  // Demo: if we have a saved user with matching email, use it
+  const saved = localStorage.getItem('vexora_user');
+  if (saved) {
+    const user = JSON.parse(saved);
+    if (user.email === email) {
+      currentUser = user;
+      closeModal('loginModal');
+      openDashboard();
+      return;
+    }
+  }
+
+  // Demo login – create a temporary user
+  currentUser = {
+    username: email.split('@')[0],
+    email,
+    plan: null,
+    microsoftLinked: false,
+    msEmail: null
+  };
+  saveUser();
+  closeModal('loginModal');
+  openDashboard();
+}
+
+function openDashboard() {
+  if (!currentUser) return;
+
+  document.getElementById('dashUsername').textContent = currentUser.username;
+  document.getElementById('accountStatus').textContent = currentUser.plan
+    ? (currentUser.plan === 'lifetime' ? 'Lifetime Access' : 'Monthly Active')
+    : 'No Active Plan';
+  document.getElementById('msStatus').textContent = currentUser.microsoftLinked
+    ? (currentUser.msEmail || 'Linked')
+    : 'Not Linked';
+
+  const msBtn = document.getElementById('linkMsBtn');
+  if (currentUser.microsoftLinked) {
+    msBtn.textContent = '✓ Microsoft Account Linked';
+    msBtn.disabled = true;
+    msBtn.style.opacity = '0.7';
+  } else {
+    msBtn.innerHTML = `
+      <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+        <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+        <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+        <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+      </svg>
+      Link Microsoft Account
+    `;
+    msBtn.disabled = false;
+    msBtn.style.opacity = '1';
+  }
+
+  openModal('dashboardModal');
+  updateNavForUser();
+}
+
+function updateNavForUser() {
+  const navRight = document.querySelector('.nav-right');
+  if (currentUser) {
+    // Replace login/register with dashboard button
+    const existing = navRight.querySelectorAll('.btn');
+    existing.forEach(b => {
+      if (b.textContent.includes('Login') || b.textContent.includes('Get Access')) {
+        b.style.display = 'none';
+      }
+    });
+
+    let dashBtn = document.getElementById('navDashBtn');
+    if (!dashBtn) {
+      dashBtn = document.createElement('button');
+      dashBtn.id = 'navDashBtn';
+      dashBtn.className = 'btn btn-primary';
+      dashBtn.textContent = 'Dashboard';
+      dashBtn.onclick = () => openDashboard();
+      navRight.appendChild(dashBtn);
+    }
+  }
+}
+
+// ========== MICROSOFT LINK (Device Code style) ==========
+let currentLinkCode = null;
+
+function generateLinkCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 8; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+    if (i === 3) code += '-';
+  }
+  return code;
+}
+
+function linkMicrosoft() {
+  // Always generate a fresh code
+  currentLinkCode = generateLinkCode();
+
+  const codeEl = document.getElementById('msLinkCode');
+  const codeCopyEl = document.getElementById('msLinkCodeCopy');
+
+  if (codeEl) codeEl.textContent = currentLinkCode;
+  if (codeCopyEl) codeCopyEl.textContent = currentLinkCode;
+
+  openModal('msLinkModal');
+}
+
+function copyLinkCode() {
+  navigator.clipboard.writeText(currentLinkCode).then(() => {
+    const btn = document.getElementById('copyCodeBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Code', 1500);
+  });
+}
+
+function confirmMicrosoftLinked() {
+  if (!currentUser) return;
+
+  currentUser.microsoftLinked = true;
+  currentUser.msEmail = currentUser.email ? currentUser.email.replace(/@.*/, '@outlook.com') : 'linked@outlook.com';
+  currentUser.linkCode = currentLinkCode;
+  currentUser.linkedAt = new Date().toISOString();
+  saveUser();
+
+  closeModal('msLinkModal');
+  openDashboard();
+  alert('Microsoft account linked successfully to your Vexora account!\n\nYou can now purchase a plan and connect.');
+}
+
+// ========== CASH APP PAYMENT ==========
+// IMPORTANT: Change this to your real Cash App $tag
+const CASHAPP_TAG = "VexoraProxy";   // ← Put your Cash App tag here (without the $)
+
+function selectPlan(plan) {
+  selectedPlan = plan;
+  openCashAppPayment(plan);
+}
+
+function buyPlan(plan) {
+  openCashAppPayment(plan);
+}
+
+function openCashAppPayment(plan) {
+  selectedPlan = plan;
+  const isLifetime = plan === 'lifetime';
+  const amount = isLifetime ? 15 : 5;
+  const planName = isLifetime ? 'Lifetime' : 'Monthly';
+
+  document.getElementById('payPlanName').textContent = planName + ' Access';
+  document.getElementById('payAmount').textContent = '$' + amount;
+  document.getElementById('payTag').textContent = '$' + CASHAPP_TAG;
+  document.getElementById('cashAppLink').href = `https://cash.app/$${CASHAPP_TAG}/${amount}`;
+
+  openModal('cashAppModal');
+}
+
+function markAsPaid() {
+  if (!currentUser) {
+    // Create a temporary user so they can continue
+    currentUser = {
+      username: 'Customer',
+      email: '',
+      plan: selectedPlan,
+      microsoftLinked: false,
+      purchasedAt: new Date().toISOString()
+    };
+  } else {
+    currentUser.plan = selectedPlan;
+    currentUser.purchasedAt = new Date().toISOString();
+  }
+  saveUser();
+  closeModal('cashAppModal');
+  alert(
+    'Thank you! After you send the Cash App payment, please message support with your Cash App name so we can activate your account.\n\n' +
+    'Server: play.lbps.net\nPort: 19132'
+  );
+  if (currentUser) openDashboard();
+}
+
+// ========== UTILS ==========
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const btns = document.querySelectorAll('.copy-btn');
+    btns.forEach(btn => {
+      const valueEl = btn.previousElementSibling;
+      if (valueEl && valueEl.textContent.trim() === text) {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.background = '#00d632';
+        btn.style.color = '#000';
+        btn.style.borderColor = '#00d632';
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 1800);
+      }
+    });
+  }).catch(() => {
+    // Fallback
+    const input = document.createElement('input');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    alert('Copied: ' + text);
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '70px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'rgba(10,10,15,0.95)';
+  links.style.padding = '1rem';
+  links.style.gap = '1rem';
+}
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+  loadUser();
+});
+
+
+// Force generate code when modal opens (extra safety)
+document.addEventListener('DOMContentLoaded', function() {
+  // Override openModal to regenerate code for msLinkModal
+  const originalOpenModal = openModal;
+  window.openModal = function(id) {
+    if (id === 'msLinkModal') {
+      currentLinkCode = generateLinkCode();
+      const codeEl = document.getElementById('msLinkCode');
+      const codeCopyEl = document.getElementById('msLinkCodeCopy');
+      if (codeEl) codeEl.textContent = currentLinkCode;
+      if (codeCopyEl) codeCopyEl.textContent = currentLinkCode;
+    }
+    originalOpenModal(id);
+  };
+});
+
+</script>
+</body>
+</html>
